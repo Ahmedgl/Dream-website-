@@ -2093,3 +2093,25 @@ button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-vis
 @media(max-width:600px){
   #toast.toast{bottom:calc(96px + env(safe-area-inset-bottom))!important;max-width:90vw!important}
 }
+
+/* Definitive iPhone interaction fix: notifications must never intercept taps. */
+#toast, #toast.toast, #toast.toast.show{
+  position:fixed!important;top:auto!important;right:auto!important;
+  bottom:calc(104px + env(safe-area-inset-bottom))!important;left:50%!important;
+  width:max-content!important;min-width:0!important;max-width:min(90vw,520px)!important;
+  height:auto!important;min-height:0!important;max-height:20vh!important;
+  margin:0!important;padding:10px 17px!important;box-sizing:border-box!important;
+  white-space:normal!important;overflow:hidden!important;overflow-wrap:anywhere!important;
+  text-align:center!important;pointer-events:none!important;z-index:2147483000!important;
+}
+#toast:not(.show){opacity:0!important;visibility:hidden!important}
+#toast.show{opacity:1!important;visibility:visible!important}
+#propertiesList [data-select-id]{
+  position:absolute!important;left:12px!important;top:12px!important;z-index:50!important;
+  width:44px!important;height:44px!important;min-width:44px!important;min-height:44px!important;
+  display:grid!important;place-items:center!important;touch-action:manipulation!important;
+  pointer-events:auto!important;-webkit-appearance:none!important;appearance:none!important;
+}
+.property-card{isolation:isolate!important}
+.property-card .property-thumb{pointer-events:none!important}
+@media(max-width:600px){#toast,#toast.toast,#toast.toast.show{bottom:calc(96px + env(safe-area-inset-bottom))!important}}
